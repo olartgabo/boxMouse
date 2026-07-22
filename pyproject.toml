@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boxmouse"
+version = "0.1.0"
+description = "Xbox 360 controller as a Windows mouse, Claude Code pad and window-manager remote"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "olartgabo" }]
+keywords = ["xbox", "xinput", "controller", "gamepad", "mouse", "windows", "komorebi", "claude"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Desktop Environment",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.6"]
+
+[project.scripts]
+boxmouse = "boxmouse.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/olartgabo/boxMouse"
+Issues = "https://github.com/olartgabo/boxMouse/issues"
+
+[tool.setuptools]
+packages = ["boxmouse"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 90
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = [
+    "E501",  # long lines are mostly binding tables
+]

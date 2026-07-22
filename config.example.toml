@@ -1,0 +1,167 @@
+# boxMouse configuration.
+#
+# Copy to one of these locations (first match wins):
+#   ./config.toml
+#   %APPDATA%\boxmouse\config.toml
+#   %USERPROFILE%\.boxmouse\config.toml
+# or point BOXMOUSE_CONFIG at any path.
+#
+# Every value below is a default -- delete anything you do not want to change.
+# Sections merge, so overriding one binding leaves the rest of that layer alone.
+
+[general]
+# Controller slot 0-3. Omit to use whichever controller is connected.
+# slot = 0
+poll_hz = 250            # polling rate; 20-1000
+start_enabled = true     # begin active, or wait for the Guide button
+rumble = true            # haptic tick on layer change and toggle
+quit_hold_seconds = 1.0  # how long Back+Start must be held to exit
+trigger_threshold = 0.5  # analog travel that counts as a trigger press
+repeat_delay = 0.45      # wait before a held binding starts repeating
+repeat_interval = 0.06   # gap between repeats
+
+[cursor]
+deadzone = 0.20          # fraction of travel ignored around centre
+saturation = 0.95        # deflection treated as maximum
+exponent = 2.4           # 1.0 is linear; higher favours fine control
+speed = 1600.0           # pixels/second at full deflection
+precision_speed = 320.0  # pixels/second while the precision modifier is held
+
+[scroll]
+deadzone = 0.28
+saturation = 0.95
+exponent = 2.0
+speed = 16.0             # wheel clicks/second at full deflection
+invert = false
+horizontal = true        # right stick left/right scrolls sideways
+
+[claude]
+# Refuse to emit keystrokes unless one of these has focus. Stops a stray Enter
+# or Ctrl+C landing in an unrelated window. Set false to send everywhere.
+require_terminal_focus = true
+terminal_processes = [
+    "WindowsTerminal.exe",
+    "OpenConsole.exe",
+    "pwsh.exe",
+    "powershell.exe",
+    "cmd.exe",
+    "alacritty.exe",
+    "wezterm-gui.exe",
+    "Code.exe",
+    "Hyper.exe",
+]
+
+[komorebi]
+enabled = true
+executable = "komorebic.exe"   # resolved on PATH
+
+# ---------------------------------------------------------------------------
+# Snippets -- whole prompts typed by a single button.
+# A trailing \n submits immediately; leave it off to review before sending.
+# ---------------------------------------------------------------------------
+[snippets]
+continue = "continue\n"
+test = "run the tests and fix anything that fails\n"
+explain = "explain what you just did and why\n"
+commit = "commit and push these changes\n"
+clear = "/clear\n"
+compact = "/compact\n"
+undo = "undo that last change\n"
+proceed = "looks good, keep going\n"
+
+# ---------------------------------------------------------------------------
+# Bindings.
+#
+# Actions are "verb:argument":
+#   mouse.button:left|right|middle|x1|x2   held down with the physical button
+#   key:<chord>                            e.g. "ctrl+shift+tab"; auto-repeats
+#   text:<literal>                         typed once ("\n" submits)
+#   snippet:<name>                         types an entry from [snippets]
+#   komorebi:<subcommand>                  e.g. "focus left"; auto-repeats
+#   layer:<name>                           pushes a layer while held
+#   cursor.precision                       slows the cursor while held
+#   boxmouse.toggle | quit | recalibrate
+#
+# Inputs: a b x y, lb rb, lt rt, dpad_up/down/left/right,
+#         start back guide, left_thumb right_thumb
+#
+# Set a binding to "" to remove it.
+# ---------------------------------------------------------------------------
+
+[layers.base]
+lb = "layer:claude"
+rb = "layer:komorebi"
+a = "mouse.button:left"
+x = "mouse.button:right"
+y = "mouse.button:middle"
+b = "key:escape"
+rt = "mouse.button:left"
+lt = "cursor.precision"
+left_thumb = "mouse.button:x1"
+right_thumb = "mouse.button:x2"
+dpad_up = "key:up"
+dpad_down = "key:down"
+dpad_left = "key:left"
+dpad_right = "key:right"
+start = "key:enter"
+back = "key:backspace"
+guide = "boxmouse.toggle"
+
+# Hold LB.
+[layers.claude]
+rb = "layer:snippets"
+a = "key:enter"
+b = "key:escape"
+x = "key:shift+tab"
+y = "key:ctrl+c"
+dpad_up = "key:up"
+dpad_down = "key:down"
+dpad_left = "key:home"
+dpad_right = "key:end"
+lt = "key:pageup"
+rt = "key:pagedown"
+start = "text:/"
+back = "key:ctrl+l"
+left_thumb = "snippet:continue"
+right_thumb = "key:ctrl+r"
+
+# Hold LB + RB.
+[layers.snippets]
+a = "snippet:continue"
+b = "snippet:test"
+x = "snippet:explain"
+y = "snippet:commit"
+dpad_up = "snippet:clear"
+dpad_down = "snippet:compact"
+dpad_left = "snippet:undo"
+dpad_right = "snippet:proceed"
+
+# Hold RB.
+[layers.komorebi]
+lb = "layer:komorebi_move"
+dpad_left = "komorebi:focus left"
+dpad_down = "komorebi:focus down"
+dpad_up = "komorebi:focus up"
+dpad_right = "komorebi:focus right"
+a = "komorebi:toggle-float"
+b = "komorebi:close"
+x = "komorebi:toggle-monocle"
+y = "komorebi:promote"
+lt = "komorebi:cycle-workspace previous"
+rt = "komorebi:cycle-workspace next"
+start = "komorebi:cycle-monitor next"
+back = "komorebi:cycle-monitor previous"
+left_thumb = "komorebi:retile"
+right_thumb = "komorebi:toggle-pause"
+
+# Hold RB + LB.
+[layers.komorebi_move]
+dpad_left = "komorebi:move left"
+dpad_down = "komorebi:move down"
+dpad_up = "komorebi:move up"
+dpad_right = "komorebi:move right"
+start = "komorebi:cycle-move-to-monitor next"
+back = "komorebi:cycle-move-to-monitor previous"
+a = "komorebi:toggle-workspace-layer"
+x = "komorebi:flip-layout horizontal"
+y = "komorebi:flip-layout vertical"

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    # boxMouse binds Windows APIs at import time, so tests must run on Windows.
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Test
+        run: python -m pytest tests -q
+
+      - name: Smoke-check the CLI
+        run: |
+          python -m boxmouse --version
+          python -m boxmouse --bindings
+
+      - name: Validate the example config
+        run: python -c "from pathlib import Path; from boxmouse.config import load; load(Path('config.example.toml')); print('config.example.toml OK')"
